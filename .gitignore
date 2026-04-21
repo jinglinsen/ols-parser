@@ -1,0 +1,3 @@
+*.o
+ols_dump
+.DS_Store
