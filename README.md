@@ -2,7 +2,7 @@
 
 **English** · [中文](README.zh.md)
 
-A small, zero-dependency C parser for WinOLS `.ols` project files.
+A small, zero-dependency C parser for  `.ols` project files.
 
 Reads everything the file has: the 24-byte header, all project metadata,
 every Version with its ROM image and segment layout, and every Kennfeld
