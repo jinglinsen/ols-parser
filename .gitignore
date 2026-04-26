@@ -1,3 +1,9 @@
 *.o
+*.obj
+*.exe
+*.pdb
+*.ilk
 ols_dump
+ols_dump.exe
+build/
 .DS_Store
