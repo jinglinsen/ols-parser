@@ -63,6 +63,15 @@ static int fail(struct ols_ctx *c, const char *msg)
 	return -1;
 }
 
+static char *xstrdup(const char *s)
+{
+	size_t n = strlen(s) + 1;
+	char *p = malloc(n);
+	if (p)
+		memcpy(p, s, n);
+	return p;
+}
+
 static void warn(struct ols_ctx *c, const char *fmt, ...)
 {
 	char buf[256];
@@ -77,7 +86,7 @@ static void warn(struct ols_ctx *c, const char *fmt, ...)
 	if (!nw)
 		return;
 	c->warnings = nw;
-	c->warnings[c->nwarnings] = strdup(buf);
+	c->warnings[c->nwarnings] = xstrdup(buf);
 	if (c->warnings[c->nwarnings])
 		c->nwarnings++;
 }

@@ -1,0 +1,40 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: make
+      - name: CLI smoke checks
+        run: |
+          set -eu
+          if ./ols_dump; then exit 1; else test $? -eq 2; fi
+          printf 'not an ols file' > invalid.ols
+          if ./ols_dump --json invalid.ols; then exit 1; else test $? -eq 1; fi
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: make mingw-w64-ucrt-x86_64-gcc
+      - name: Build
+        run: make CC=gcc EXEEXT=.exe
+      - name: CLI smoke checks
+        run: |
+          set -eu
+          if ./ols_dump.exe; then exit 1; else test $? -eq 2; fi
+          printf 'not an ols file' > invalid.ols
+          if ./ols_dump.exe --json invalid.ols; then exit 1; else test $? -eq 1; fi

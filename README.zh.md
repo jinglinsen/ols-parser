@@ -18,13 +18,26 @@ make
 
 吐出来一个二进制：`ols_dump`。
 
+Windows 下建议用 MSYS2 MinGW shell：
+
+```
+make CC=gcc EXEEXT=.exe
+```
+
+产物是 `ols_dump.exe`。
+
 ## 怎么用
 
 ```
 ./ols_dump        path/to/file.ols      # 每张 map 一行
 ./ols_dump -v     path/to/file.ols      # 带上 axis、scale、cell 细节
 ./ols_dump -q     path/to/file.ols      # 只打 header + metadata + versions
+./ols_dump -j     path/to/file.ols      # 输出机器可读 JSON
+./ols_dump --json path/to/file.ols      # 同 -j
 ```
+
+JSON 输出会转义控制字节和非 ASCII 字节，避免源文件文本编码不明时生成
+非法 JSON。
 
 ## 当 library 用
 

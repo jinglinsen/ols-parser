@@ -18,13 +18,27 @@ make
 
 Produces one binary: `ols_dump`.
 
+On Windows, build from an MSYS2 MinGW shell:
+
+```
+make CC=gcc EXEEXT=.exe
+```
+
+This produces `ols_dump.exe`.
+
 ## Use
 
 ```
 ./ols_dump        path/to/file.ols      # one line per map
 ./ols_dump -v     path/to/file.ols      # each map with axes, scaling, cell info
 ./ols_dump -q     path/to/file.ols      # header + metadata + versions only
+./ols_dump -j     path/to/file.ols      # machine-readable JSON
+./ols_dump --json path/to/file.ols      # same as -j
 ```
+
+The JSON output escapes control bytes and non-ASCII bytes, so it can be
+consumed by strict JSON parsers without depending on the source file's text
+encoding.
 
 ## As a library
 
